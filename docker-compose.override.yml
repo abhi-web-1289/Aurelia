@@ -1,0 +1,27 @@
+services:
+  web:
+    environment:
+      DATABASE_URL: "postgresql://aurelia:aurelia@db:5432/aurelia?schema=public"
+      DIRECT_URL: "postgresql://aurelia:aurelia@db:5432/aurelia?schema=public"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: aurelia
+      POSTGRES_PASSWORD: aurelia
+      POSTGRES_DB: aurelia
+    volumes:
+      - realstate_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aurelia -d aurelia"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - aurelia_net
+
+volumes:
+  realstate_db:
