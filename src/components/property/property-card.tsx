@@ -45,7 +45,7 @@ export function PropertyCard({
             />
           ) : (
             <div className="grid h-full place-items-center bg-gradient-to-br from-surface-container to-surface-container-high text-xs uppercase tracking-[0.2em] text-secondary">
-              Aurelia Estates
+              EstateX
             </div>
           )}
         </Link>
@@ -73,7 +73,13 @@ export function PropertyCard({
                     : "border-white/60 bg-white/85 text-primary hover:border-tertiary hover:text-tertiary",
                 )}
               >
-                <svg viewBox="0 0 24 24" className="size-4" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-4"
+                  fill={saved ? "currentColor" : "none"}
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                >
                   <path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h.1C11.1 6.1 12.5 5 14.5 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z" />
                 </svg>
               </button>
@@ -101,11 +107,16 @@ export function PropertyCard({
           {listing.location}
         </p>
         <h3 className="mt-2 font-display text-xl leading-snug">
-          <Link href={`/properties/${listing.id}`} className="hover:text-tertiary">
+          <Link
+            href={`/properties/${listing.id}`}
+            className="hover:text-tertiary"
+          >
             {listing.title}
           </Link>
         </h3>
-        <p className="mt-2 text-lg font-semibold text-primary">{formatBDT(listing.price)}</p>
+        <p className="mt-2 text-lg font-semibold text-primary">
+          {formatBDT(listing.price)}
+        </p>
         <div className="mt-4 flex items-center gap-4 border-t border-outline-variant pt-4 text-xs text-secondary">
           <span className="inline-flex items-center gap-1.5">
             <BedDouble className="size-4" strokeWidth={1.7} />
@@ -117,7 +128,9 @@ export function PropertyCard({
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Ruler className="size-4" strokeWidth={1.7} />
-            {listing.areaSqFt ? `${listing.areaSqFt.toLocaleString("en-IN")} sq ft` : "—"}
+            {listing.areaSqFt
+              ? `${listing.areaSqFt.toLocaleString("en-IN")} sq ft`
+              : "—"}
           </span>
         </div>
       </div>

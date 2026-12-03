@@ -27,9 +27,9 @@ import { formatBDTShort, initials } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: { absolute: "Aurelia Estates — Luxury homes in Dhaka & Chattogram" },
+  title: { absolute: "EstateX — Luxury homes in Dhaka & Chattogram" },
   description:
-    "Browse verified luxury residences, private estates and landmark developments across Dhaka and Chattogram with Aurelia Estates.",
+    "Browse verified luxury residences, private estates and landmark developments across Dhaka and Chattogram with EstateX.",
 };
 
 const milestones = [
@@ -102,20 +102,21 @@ const testimonials = [
   },
   {
     quote:
-      "Calm, precise and compliant with Bangladesh Bank remittance guidelines. Aurelia made our NRB estate investment in Banani effortless.",
+      "Calm, precise and compliant with Bangladesh Bank remittance guidelines. EstateX made our NRB estate investment in Banani effortless.",
     name: "Dr. Sabrina Hossain",
     detail: "NRB investor · Banani, Dhaka",
   },
 ];
 
 export default async function HomePage() {
-  const [stats, featured, neighborhoods, advisors, heroCards] = await Promise.all([
-    getPublicStats(),
-    getFeaturedListings(3),
-    getNeighborhoodShowcase(),
-    getAdvisors(8),
-    getHeroShowcase(),
-  ]);
+  const [stats, featured, neighborhoods, advisors, heroCards] =
+    await Promise.all([
+      getPublicStats(),
+      getFeaturedListings(3),
+      getNeighborhoodShowcase(),
+      getAdvisors(8),
+      getHeroShowcase(),
+    ]);
 
   return (
     <main>
@@ -129,7 +130,9 @@ export default async function HomePage() {
         <div className="mx-auto grid w-full max-w-[1400px] grid-cols-2 gap-6 px-5 py-10 sm:px-8 lg:grid-cols-4 lg:px-12">
           {milestones.map((milestone) => (
             <div key={milestone.label}>
-              <p className="font-display text-3xl leading-none sm:text-4xl">{milestone.value}</p>
+              <p className="font-display text-3xl leading-none sm:text-4xl">
+                {milestone.value}
+              </p>
               <p className="mt-2 text-[0.62rem] uppercase tracking-[0.18em] text-secondary">
                 {milestone.label}
               </p>
@@ -173,10 +176,12 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="mt-10 rounded-[22px] border border-dashed border-outline-variant bg-white/60 p-10 text-center">
-              <p className="font-display text-2xl">The collection is being prepared.</p>
+              <p className="font-display text-2xl">
+                The collection is being prepared.
+              </p>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-secondary">
-                New residences are published after verification. Check back shortly or speak
-                with an advisor about off-market homes.
+                New residences are published after verification. Check back
+                shortly or speak with an advisor about off-market homes.
               </p>
             </div>
           )}
@@ -202,7 +207,7 @@ export default async function HomePage() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-surface-container">
               <Image
                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
-                alt="Interior of a signature Aurelia residence"
+                alt="Interior of a signature EstateX residence"
                 fill
                 sizes="(min-width: 1024px) 25vw, 45vw"
                 className="object-cover"
@@ -228,14 +233,15 @@ export default async function HomePage() {
           </div>
 
           <div>
-            <span className="eyebrow">The Aurelia difference</span>
+            <span className="eyebrow">The EstateX difference</span>
             <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
-              A calmer way to buy, sell and <em className="italic text-tertiary">invest.</em>
+              A calmer way to buy, sell and{" "}
+              <em className="italic text-tertiary">invest.</em>
             </h2>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-secondary sm:text-base">
-              We are a small team of advisors who treat every property like a work of art
-              and every client like family. No pressure, no noise — just honest guidance
-              and exceptional access.
+              We are a small team of advisors who treat every property like a
+              work of art and every client like family. No pressure, no noise —
+              just honest guidance and exceptional access.
             </p>
 
             <div className="mt-8 space-y-5">
@@ -248,8 +254,12 @@ export default async function HomePage() {
                     <p className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-tertiary">
                       {item.index}
                     </p>
-                    <h3 className="mt-1 font-display text-xl leading-tight">{item.title}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-secondary">{item.body}</p>
+                    <h3 className="mt-1 font-display text-xl leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-secondary">
+                      {item.body}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -269,12 +279,13 @@ export default async function HomePage() {
             <div>
               <span className="eyebrow">Neighborhoods</span>
               <h2 className="mt-4 max-w-2xl text-4xl leading-tight sm:text-5xl">
-                Know the <em className="italic text-tertiary">address</em> before the house.
+                Know the <em className="italic text-tertiary">address</em>{" "}
+                before the house.
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-secondary">
-              Every great home begins with a great street. Explore the places our clients
-              love most.
+              Every great home begins with a great street. Explore the places
+              our clients love most.
             </p>
           </div>
 
@@ -301,7 +312,8 @@ export default async function HomePage() {
                   </div>
                   <div className="mt-6 flex items-center justify-between border-t border-outline-variant pt-4 text-xs text-secondary">
                     <span>
-                      {neighborhood.count} residence{neighborhood.count === 1 ? "" : "s"}
+                      {neighborhood.count} residence
+                      {neighborhood.count === 1 ? "" : "s"}
                     </span>
                     {neighborhood.avgPrice ? (
                       <span>Avg {formatBDTShort(neighborhood.avgPrice)}</span>
@@ -344,7 +356,9 @@ export default async function HomePage() {
                     <service.icon className="size-5" strokeWidth={1.7} />
                   </span>
                 </div>
-                <h3 className="mt-6 font-display text-3xl leading-tight">{service.title}</h3>
+                <h3 className="mt-6 font-display text-3xl leading-tight">
+                  {service.title}
+                </h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-secondary">
                   {service.body}
                 </p>
@@ -361,16 +375,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="valuation" className="bg-deep-black py-20 text-white sm:py-24">
+      <section
+        id="valuation"
+        className="bg-deep-black py-20 text-white sm:py-24"
+      >
         <div className="mx-auto grid w-full max-w-[1400px] items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:px-12">
           <div>
             <span className="eyebrow">Complimentary valuation</span>
             <h2 className="mt-4 max-w-xl text-4xl leading-tight sm:text-5xl">
-              What is your home <em className="italic text-tertiary">really</em> worth?
+              What is your home <em className="italic text-tertiary">really</em>{" "}
+              worth?
             </h2>
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/60 sm:text-base">
-              Receive a private, data-backed estimate from a senior advisor within 24 hours.
-              No obligation, no hard sell.
+              Receive a private, data-backed estimate from a senior advisor
+              within 24 hours. No obligation, no hard sell.
             </p>
 
             <ol className="mt-8 space-y-4">
@@ -379,7 +397,10 @@ export default async function HomePage() {
                 "An advisor reviews comparable sales and demand",
                 "Receive your tailored valuation report",
               ].map((step, index) => (
-                <li key={step} className="flex items-center gap-4 text-sm text-white/70">
+                <li
+                  key={step}
+                  className="flex items-center gap-4 text-sm text-white/70"
+                >
                   <span className="grid size-8 shrink-0 place-items-center rounded-full border border-white/20 text-[0.68rem] font-semibold text-tertiary">
                     {index + 1}
                   </span>
@@ -395,8 +416,12 @@ export default async function HomePage() {
           </div>
 
           <div className="rounded-[26px] bg-white p-6 text-on-surface shadow-float sm:p-8">
-            <h3 className="font-display text-2xl leading-tight">Request your valuation</h3>
-            <p className="mt-1 text-xs text-secondary">Takes less than a minute.</p>
+            <h3 className="font-display text-2xl leading-tight">
+              Request your valuation
+            </h3>
+            <p className="mt-1 text-xs text-secondary">
+              Takes less than a minute.
+            </p>
             <div className="mt-6">
               <ValuationForm />
             </div>
@@ -437,7 +462,8 @@ export default async function HomePage() {
             <div>
               <span className="eyebrow">Advisors</span>
               <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
-                The people behind <em className="italic text-tertiary">the keys.</em>
+                The people behind{" "}
+                <em className="italic text-tertiary">the keys.</em>
               </h2>
             </div>
             <Button href="/register" variant="ghost">
@@ -474,7 +500,9 @@ export default async function HomePage() {
                       </a>
                     ) : null}
                   </div>
-                  <h3 className="mt-4 font-display text-xl leading-tight">{advisor.name}</h3>
+                  <h3 className="mt-4 font-display text-xl leading-tight">
+                    {advisor.name}
+                  </h3>
                   <p className="mt-1 text-[0.66rem] uppercase tracking-[0.12em] text-secondary">
                     {advisor.title ?? "Property advisor"}
                     {advisor.region ? ` · ${advisor.region}` : ""}

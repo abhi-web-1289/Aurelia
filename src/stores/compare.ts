@@ -34,14 +34,18 @@ export const useCompareStore = create<CompareState>()(
           return { ok: true };
         }
         if (get().items.length >= 4) {
-          return { ok: false, message: "You can compare up to 4 residences at a time." };
+          return {
+            ok: false,
+            message: "You can compare up to 4 residences at a time.",
+          };
         }
         set({ items: [...get().items, item] });
         return { ok: true };
       },
-      remove: (id) => set({ items: get().items.filter((entry) => entry.id !== id) }),
+      remove: (id) =>
+        set({ items: get().items.filter((entry) => entry.id !== id) }),
       clear: () => set({ items: [] }),
     }),
-    { name: "aurelia-compare" },
+    { name: "estatex-compare" },
   ),
 );

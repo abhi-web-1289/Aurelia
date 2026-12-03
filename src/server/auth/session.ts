@@ -4,7 +4,7 @@ import { cookies, headers } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 import { db } from "@/server/db";
 
-const SESSION_COOKIE = "aurelia_session";
+const SESSION_COOKIE = "estatex_session";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
 
 type SessionToken = {

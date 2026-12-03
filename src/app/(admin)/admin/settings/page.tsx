@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { ArrowLeft, Flag, ShieldCheck, SlidersHorizontal } from "lucide-react";
-import { SettingsForm, type SystemSettingsValues } from "@/components/forms/settings-form";
+import {
+  SettingsForm,
+  type SystemSettingsValues,
+} from "@/components/forms/settings-form";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -16,7 +19,7 @@ export const metadata: Metadata = { title: "Settings & Flags" };
 export const dynamic = "force-dynamic";
 
 const DEFAULT_SETTINGS: SystemSettingsValues = {
-  platformName: "Aurelia Estates — Luxury Bangladesh Marketplace",
+  platformName: "EstateX — Luxury Bangladesh Marketplace",
   defaultCurrency: "BDT (৳)",
   areaUnit: "Square Feet / Katha",
   timezone: "Asia/Dhaka (BST)",
@@ -33,24 +36,35 @@ const DEFAULT_SETTINGS: SystemSettingsValues = {
 export default async function SettingsPage() {
   await requireAdminPermission("system_settings");
 
-  const [config, flags] = await Promise.all([getSystemConfig(), getFeatureFlags()]);
+  const [config, flags] = await Promise.all([
+    getSystemConfig(),
+    getFeatureFlags(),
+  ]);
 
   const settings: SystemSettingsValues = {
     platformName: config?.platformName ?? DEFAULT_SETTINGS.platformName,
-    defaultCurrency: config?.defaultCurrency ?? DEFAULT_SETTINGS.defaultCurrency,
+    defaultCurrency:
+      config?.defaultCurrency ?? DEFAULT_SETTINGS.defaultCurrency,
     areaUnit: config?.areaUnit ?? DEFAULT_SETTINGS.areaUnit,
     timezone: config?.timezone ?? DEFAULT_SETTINGS.timezone,
-    maintenanceMode: config?.maintenanceMode ?? DEFAULT_SETTINGS.maintenanceMode,
+    maintenanceMode:
+      config?.maintenanceMode ?? DEFAULT_SETTINGS.maintenanceMode,
     kycMandatoryForSellers:
       config?.kycMandatoryForSellers ?? DEFAULT_SETTINGS.kycMandatoryForSellers,
     autoApproveVerifiedSellers:
-      config?.autoApproveVerifiedSellers ?? DEFAULT_SETTINGS.autoApproveVerifiedSellers,
-    freeListingsLimit: config?.freeListingsLimit ?? DEFAULT_SETTINGS.freeListingsLimit,
-    listingExpiryDays: config?.listingExpiryDays ?? DEFAULT_SETTINGS.listingExpiryDays,
-    refundThreshold: toNumber(config?.refundThreshold ?? DEFAULT_SETTINGS.refundThreshold),
+      config?.autoApproveVerifiedSellers ??
+      DEFAULT_SETTINGS.autoApproveVerifiedSellers,
+    freeListingsLimit:
+      config?.freeListingsLimit ?? DEFAULT_SETTINGS.freeListingsLimit,
+    listingExpiryDays:
+      config?.listingExpiryDays ?? DEFAULT_SETTINGS.listingExpiryDays,
+    refundThreshold: toNumber(
+      config?.refundThreshold ?? DEFAULT_SETTINGS.refundThreshold,
+    ),
     watermarkKYCDocuments:
       config?.watermarkKYCDocuments ?? DEFAULT_SETTINGS.watermarkKYCDocuments,
-    docAutoPurgeDays: config?.docAutoPurgeDays ?? DEFAULT_SETTINGS.docAutoPurgeDays,
+    docAutoPurgeDays:
+      config?.docAutoPurgeDays ?? DEFAULT_SETTINGS.docAutoPurgeDays,
   };
 
   const enabledFlags = flags.filter((flag) => flag.enabled).length;
@@ -63,15 +77,18 @@ export default async function SettingsPage() {
           <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-tertiary">
             System configuration
           </p>
-          <h1 className="mt-2 text-3xl leading-tight sm:text-4xl">Settings &amp; feature flags</h1>
+          <h1 className="mt-2 text-3xl leading-tight sm:text-4xl">
+            Settings &amp; feature flags
+          </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-secondary">
-            Manage platform identity, marketplace guardrails and feature flags from one place.
-            Settings are stored centrally in SystemConfig, and every save or flag change is written
-            to the append-only audit trail.
+            Manage platform identity, marketplace guardrails and feature flags
+            from one place. Settings are stored centrally in SystemConfig, and
+            every save or flag change is written to the append-only audit trail.
           </p>
           {updatedAt ? (
             <p className="mt-2 text-[0.68rem] text-secondary">
-              Last saved {formatDateTimeBD(updatedAt)} &middot; {timeAgo(updatedAt)}
+              Last saved {formatDateTimeBD(updatedAt)} &middot;{" "}
+              {timeAgo(updatedAt)}
             </p>
           ) : null}
         </div>
@@ -85,9 +102,10 @@ export default async function SettingsPage() {
         <span className="inline-flex items-start gap-2">
           <ShieldCheck className="mt-px size-4 shrink-0" />
           <span>
-            <strong>Super Admin only.</strong> These controls change platform-wide behaviour and
-            are restricted to the Super Admin role. Timestamps use Bangladesh Standard Time (GMT+6)
-            and monetary thresholds are stored in BDT.
+            <strong>Super Admin only.</strong> These controls change
+            platform-wide behaviour and are restricted to the Super Admin role.
+            Timestamps use Bangladesh Standard Time (GMT+6) and monetary
+            thresholds are stored in BDT.
           </span>
         </span>
       </Alert>
@@ -171,7 +189,9 @@ export default async function SettingsPage() {
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <p className="text-[0.8rem] font-semibold">{flag.label}</p>
+                          <p className="text-[0.8rem] font-semibold">
+                            {flag.label}
+                          </p>
                           <Badge tone={flag.enabled ? "success" : "neutral"}>
                             {flag.enabled ? "Enabled" : "Disabled"}
                           </Badge>
@@ -180,12 +200,17 @@ export default async function SettingsPage() {
                           {flag.key}
                         </p>
                         <p className="mt-1 text-[0.62rem] text-secondary">
-                          Updated {formatDateTimeBD(updated)} &middot; {timeAgo(updated)}
+                          Updated {formatDateTimeBD(updated)} &middot;{" "}
+                          {timeAgo(updated)}
                         </p>
                       </div>
                       <form action={toggleFeatureFlagAction}>
                         <input type="hidden" name="key" value={flag.key} />
-                        <input type="hidden" name="enabled" value={String(!flag.enabled)} />
+                        <input
+                          type="hidden"
+                          name="enabled"
+                          value={String(!flag.enabled)}
+                        />
                         <Button
                           type="submit"
                           size="sm"
@@ -209,21 +234,24 @@ export default async function SettingsPage() {
             />
             <CardBody className="space-y-3 text-[0.74rem] leading-relaxed text-secondary">
               <p>
-                <strong className="text-on-surface">Marketplace safety.</strong> Maintenance mode,
-                mandatory seller KYC and auto-approval are persisted here for public and seller
-                flows to read.
+                <strong className="text-on-surface">Marketplace safety.</strong>{" "}
+                Maintenance mode, mandatory seller KYC and auto-approval are
+                persisted here for public and seller flows to read.
               </p>
               <p>
-                <strong className="text-on-surface">Billing.</strong> The refund threshold is
-                enforced by the refund action; amounts are stored in BDT.
+                <strong className="text-on-surface">Billing.</strong> The refund
+                threshold is enforced by the refund action; amounts are stored
+                in BDT.
               </p>
               <p>
-                <strong className="text-on-surface">Documents.</strong> KYC watermarking and purge
-                retention apply to private verification files where implemented.
+                <strong className="text-on-surface">Documents.</strong> KYC
+                watermarking and purge retention apply to private verification
+                files where implemented.
               </p>
               <p>
-                <strong className="text-on-surface">Audit.</strong> Saving settings or toggling a
-                flag records the acting administrator, target and details in the audit log.
+                <strong className="text-on-surface">Audit.</strong> Saving
+                settings or toggling a flag records the acting administrator,
+                target and details in the audit log.
               </p>
             </CardBody>
           </Card>

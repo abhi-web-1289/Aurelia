@@ -55,7 +55,8 @@ const icons: Record<string, LucideIcon> = {
 };
 
 function isActive(pathname: string, href: string) {
-  if (href === "/buyer" || href === "/seller" || href === "/admin") return pathname === href;
+  if (href === "/buyer" || href === "/seller" || href === "/admin")
+    return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -81,7 +82,9 @@ export function SidebarContent({
     <aside
       className={cn(
         "flex h-full w-[280px] shrink-0 flex-col border-r",
-        dark ? "border-white/10 bg-deep-black text-white" : "border-outline-variant bg-white",
+        dark
+          ? "border-white/10 bg-deep-black text-white"
+          : "border-outline-variant bg-white",
       )}
     >
       <div
@@ -90,9 +93,16 @@ export function SidebarContent({
           dark ? "border-white/10" : "border-outline-variant",
         )}
       >
-        <Link href="/" className="flex items-center gap-2.5 font-display text-2xl" onClick={onNavigate}>
-          <span className="inline-block size-2 rotate-45 bg-tertiary" aria-hidden />
-          Aurelia
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 font-display text-2xl"
+          onClick={onNavigate}
+        >
+          <span
+            className="inline-block size-2 rotate-45 bg-tertiary"
+            aria-hidden
+          />
+          EstateX
         </Link>
         {onClose ? (
           <button
@@ -114,7 +124,9 @@ export function SidebarContent({
       <div
         className={cn(
           "flex items-center gap-3 border-b px-6 py-5",
-          dark ? "border-white/10 bg-white/[0.03]" : "border-outline-variant bg-surface-container-low",
+          dark
+            ? "border-white/10 bg-white/[0.03]"
+            : "border-outline-variant bg-surface-container-low",
         )}
       >
         <Avatar name={user.name} src={user.avatarUrl} size={44} />
@@ -127,7 +139,9 @@ export function SidebarContent({
             )}
           >
             {user.roleTitle ??
-              (user.role === "ADMIN" ? user.adminRole?.replaceAll("_", " ") : user.role)}
+              (user.role === "ADMIN"
+                ? user.adminRole?.replaceAll("_", " ")
+                : user.role)}
           </p>
         </div>
       </div>
@@ -167,7 +181,11 @@ export function SidebarContent({
                     <Icon
                       className={cn(
                         "size-[18px] shrink-0",
-                        active && dark ? "text-tertiary" : active ? "text-tertiary" : "",
+                        active && dark
+                          ? "text-tertiary"
+                          : active
+                            ? "text-tertiary"
+                            : "",
                       )}
                       strokeWidth={1.8}
                     />
@@ -196,10 +214,20 @@ export function SidebarContent({
         ))}
       </nav>
 
-      <div className={cn("border-t px-5 py-4", dark ? "border-white/10" : "border-outline-variant")}>
+      <div
+        className={cn(
+          "border-t px-5 py-4",
+          dark ? "border-white/10" : "border-outline-variant",
+        )}
+      >
         <div className="mb-2 flex items-center justify-between text-[0.68rem] text-secondary">
           <span>Signed in as</span>
-          <strong className={cn("capitalize", dark ? "text-white/80" : "text-primary")}>
+          <strong
+            className={cn(
+              "capitalize",
+              dark ? "text-white/80" : "text-primary",
+            )}
+          >
             {user.role.toLowerCase()}
           </strong>
         </div>

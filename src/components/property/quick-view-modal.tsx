@@ -49,18 +49,31 @@ export function QuickViewButton({ listing }: { listing: ListingCardData }) {
         <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-[0.68rem] uppercase tracking-[0.18em] text-tertiary">
-              {listing.purpose === "RENT" ? "For rent" : listing.purpose === "NEW" ? "New development" : "For sale"}
+              {listing.purpose === "RENT"
+                ? "For rent"
+                : listing.purpose === "NEW"
+                  ? "New development"
+                  : "For sale"}
             </p>
-            <p className="mt-1 font-display text-2xl">{formatBDT(listing.price)}</p>
+            <p className="mt-1 font-display text-2xl">
+              {formatBDT(listing.price)}
+            </p>
           </div>
           <div className="flex gap-4 text-sm text-secondary">
             <span>{listing.beds ?? "—"} beds</span>
             <span>{listing.baths ?? "—"} baths</span>
-            <span>{listing.areaSqFt ? `${listing.areaSqFt.toLocaleString("en-IN")} sq ft` : "—"}</span>
+            <span>
+              {listing.areaSqFt
+                ? `${listing.areaSqFt.toLocaleString("en-IN")} sq ft`
+                : "—"}
+            </span>
           </div>
         </div>
         <p className="mt-4 text-sm leading-relaxed text-secondary">
-          {listing.type} · {listing.sellerName ? `Presented by ${listing.sellerName}` : "Aurelia Estates"}
+          {listing.type} ·{" "}
+          {listing.sellerName
+            ? `Presented by ${listing.sellerName}`
+            : "EstateX"}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button href={`/properties/${listing.id}`}>View full listing</Button>
@@ -69,7 +82,10 @@ export function QuickViewButton({ listing }: { listing: ListingCardData }) {
           </Button>
         </div>
         <p className="mt-4 text-[0.7rem] text-secondary">
-          <Link href={`/properties/${listing.id}`} className="underline underline-offset-4">
+          <Link
+            href={`/properties/${listing.id}`}
+            className="underline underline-offset-4"
+          >
             Open the dedicated property page
           </Link>{" "}
           for documents, advisor details and the full gallery.

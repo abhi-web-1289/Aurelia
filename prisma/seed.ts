@@ -23,11 +23,11 @@ async function main() {
   const passwordHash = await hash(DEMO_PASSWORD, 12);
 
   const buyer = await db.user.upsert({
-    where: { email: "buyer@aurelia.test" },
+    where: { email: "buyer@estatex.test" },
     update: {},
     create: {
       name: "Ayesha Rahman",
-      email: "buyer@aurelia.test",
+      email: "buyer@estatex.test",
       passwordHash,
       role: Role.BUYER,
       kycStatus: KycStatus.VERIFIED,
@@ -43,11 +43,11 @@ async function main() {
   });
 
   const seller = await db.user.upsert({
-    where: { email: "seller@aurelia.test" },
+    where: { email: "seller@estatex.test" },
     update: {},
     create: {
       name: "Rafiq Chowdhury",
-      email: "seller@aurelia.test",
+      email: "seller@estatex.test",
       passwordHash,
       role: Role.SELLER,
       kycStatus: KycStatus.VERIFIED,
@@ -63,11 +63,11 @@ async function main() {
   });
 
   const admin = await db.user.upsert({
-    where: { email: "admin@aurelia.test" },
+    where: { email: "admin@estatex.test" },
     update: {},
     create: {
       name: "Nusrat Jahan",
-      email: "admin@aurelia.test",
+      email: "admin@estatex.test",
       passwordHash,
       role: Role.ADMIN,
       adminRole: AdminRole.SUPER_ADMIN,
@@ -83,11 +83,11 @@ async function main() {
   });
 
   const pendingSeller = await db.user.upsert({
-    where: { email: "seller2@aurelia.test" },
+    where: { email: "seller2@estatex.test" },
     update: {},
     create: {
       name: "Tanvir Ahmed",
-      email: "seller2@aurelia.test",
+      email: "seller2@estatex.test",
       passwordHash,
       role: Role.SELLER,
       kycStatus: KycStatus.PENDING,
@@ -109,7 +109,7 @@ async function main() {
       title: "Senior Property Advisor",
       photoId: "photo-1573496359142-b8d87734a5a2",
       phone: "+880 1712 000010",
-      email: "farhana.karim@aurelia.test",
+      email: "farhana.karim@estatex.test",
       region: "Dhaka",
     },
     {
@@ -118,7 +118,7 @@ async function main() {
       title: "Portfolio Advisor",
       photoId: "photo-1560250097-0b93528c311a",
       phone: "+880 1712 000011",
-      email: "imran.hossain@aurelia.test",
+      email: "imran.hossain@estatex.test",
       region: "Dhaka",
     },
     {
@@ -127,7 +127,7 @@ async function main() {
       title: "Luxury Homes Advisor",
       photoId: "photo-1580489944761-15a19d654956",
       phone: "+880 1712 000012",
-      email: "nabila.rahman@aurelia.test",
+      email: "nabila.rahman@estatex.test",
       region: "Dhaka",
     },
     {
@@ -136,7 +136,7 @@ async function main() {
       title: "Investment Advisor",
       photoId: "photo-1507003211169-0a1dd7228f2d",
       phone: "+880 1712 000013",
-      email: "arif.mahmud@aurelia.test",
+      email: "arif.mahmud@estatex.test",
       region: "Dhaka",
     },
     {
@@ -145,7 +145,7 @@ async function main() {
       title: "Client Relations Advisor",
       photoId: "photo-1573497019940-1c28c88b4f3e",
       phone: "+880 1712 000014",
-      email: "sadia.islam@aurelia.test",
+      email: "sadia.islam@estatex.test",
       region: "Chattogram",
     },
     {
@@ -154,7 +154,7 @@ async function main() {
       title: "Commercial Advisor",
       photoId: "photo-1519085360753-af0119f7cbe7",
       phone: "+880 1712 000015",
-      email: "tariq.aziz@aurelia.test",
+      email: "tariq.aziz@estatex.test",
       region: "Dhaka",
     },
     {
@@ -163,7 +163,7 @@ async function main() {
       title: "Coastal Property Advisor",
       photoId: "photo-1568602471122-7832951cc4c5",
       phone: "+880 1712 000016",
-      email: "rashed.khan@aurelia.test",
+      email: "rashed.khan@estatex.test",
       region: "Chattogram",
     },
     {
@@ -172,12 +172,15 @@ async function main() {
       title: "New Developments Advisor",
       photoId: "photo-1544005313-94ddf0286df2",
       phone: "+880 1712 000017",
-      email: "mehjabin.noor@aurelia.test",
+      email: "mehjabin.noor@estatex.test",
       region: "Dhaka",
     },
   ];
 
-  const advisorByName = new Map<string, Awaited<ReturnType<typeof db.advisor.upsert>>>();
+  const advisorByName = new Map<
+    string,
+    Awaited<ReturnType<typeof db.advisor.upsert>>
+  >();
   for (const item of advisorSeed) {
     const row = await db.advisor.upsert({
       where: { id: item.id },
@@ -205,14 +208,49 @@ async function main() {
   const neighborhoodSeed = [
     { name: "Gulshan", region: "Dhaka", isFeatured: true, avgPrice: 28500000 },
     { name: "Banani", region: "Dhaka", isFeatured: true, avgPrice: 24500000 },
-    { name: "Dhanmondi", region: "Dhaka", isFeatured: true, avgPrice: 18500000 },
-    { name: "Baridhara", region: "Dhaka", isFeatured: true, avgPrice: 34000000 },
-    { name: "Bashundhara R/A", region: "Dhaka", isFeatured: false, avgPrice: 16000000 },
+    {
+      name: "Dhanmondi",
+      region: "Dhaka",
+      isFeatured: true,
+      avgPrice: 18500000,
+    },
+    {
+      name: "Baridhara",
+      region: "Dhaka",
+      isFeatured: true,
+      avgPrice: 34000000,
+    },
+    {
+      name: "Bashundhara R/A",
+      region: "Dhaka",
+      isFeatured: false,
+      avgPrice: 16000000,
+    },
     { name: "Uttara", region: "Dhaka", isFeatured: false, avgPrice: 14500000 },
-    { name: "Khulshi", region: "Chattogram", isFeatured: true, avgPrice: 14500000 },
-    { name: "Agrabad", region: "Chattogram", isFeatured: false, avgPrice: 11000000 },
-    { name: "GEC Circle", region: "Chattogram", isFeatured: false, avgPrice: 12000000 },
-    { name: "Nasirabad", region: "Chattogram", isFeatured: false, avgPrice: 8500000 },
+    {
+      name: "Khulshi",
+      region: "Chattogram",
+      isFeatured: true,
+      avgPrice: 14500000,
+    },
+    {
+      name: "Agrabad",
+      region: "Chattogram",
+      isFeatured: false,
+      avgPrice: 11000000,
+    },
+    {
+      name: "GEC Circle",
+      region: "Chattogram",
+      isFeatured: false,
+      avgPrice: 12000000,
+    },
+    {
+      name: "Nasirabad",
+      region: "Chattogram",
+      isFeatured: false,
+      avgPrice: 8500000,
+    },
   ];
 
   const neighborhoodByName = new Map<
@@ -260,10 +298,21 @@ async function main() {
       neighborhood: "Gulshan",
       advisor: "Farhana Karim",
       images: [
-        { id: "photo-1600585154340-be6161a56a0c", alt: "The Gulshan Residence exterior" },
-        { id: "photo-1600607687939-ce8a6c25118c", alt: "The Gulshan Residence living room" },
+        {
+          id: "photo-1600585154340-be6161a56a0c",
+          alt: "The Gulshan Residence exterior",
+        },
+        {
+          id: "photo-1600607687939-ce8a6c25118c",
+          alt: "The Gulshan Residence living room",
+        },
       ],
-      amenities: ["Private garden", "Infinity pool", "Concierge", "Two parking bays"],
+      amenities: [
+        "Private garden",
+        "Infinity pool",
+        "Concierge",
+        "Two parking bays",
+      ],
     },
     {
       id: "demo-listing-2",
@@ -285,10 +334,21 @@ async function main() {
       neighborhood: "Khulshi",
       advisor: "Sadia Islam",
       images: [
-        { id: "photo-1600596542815-ffad4c1539a9", alt: "Khulshi Hills Villa exterior" },
-        { id: "photo-1600566753376-12c8ab7fb75b", alt: "Khulshi Hills Villa terrace" },
+        {
+          id: "photo-1600596542815-ffad4c1539a9",
+          alt: "Khulshi Hills Villa exterior",
+        },
+        {
+          id: "photo-1600566753376-12c8ab7fb75b",
+          alt: "Khulshi Hills Villa terrace",
+        },
       ],
-      amenities: ["Wraparound terrace", "Landscaped garden", "Guest wing", "Staff quarters"],
+      amenities: [
+        "Wraparound terrace",
+        "Landscaped garden",
+        "Guest wing",
+        "Staff quarters",
+      ],
     },
     {
       id: "demo-listing-3",
@@ -310,8 +370,14 @@ async function main() {
       neighborhood: "Banani",
       advisor: "Nabila Rahman",
       images: [
-        { id: "photo-1545324418-cc1a3fa10c00", alt: "Banani Skyline Penthouse tower" },
-        { id: "photo-1600210492486-724fe5c67fb0", alt: "Banani Skyline Penthouse living room" },
+        {
+          id: "photo-1545324418-cc1a3fa10c00",
+          alt: "Banani Skyline Penthouse tower",
+        },
+        {
+          id: "photo-1600210492486-724fe5c67fb0",
+          alt: "Banani Skyline Penthouse living room",
+        },
       ],
       amenities: [
         "Private lift lobby",
@@ -341,8 +407,14 @@ async function main() {
       neighborhood: "Dhanmondi",
       advisor: "Imran Hossain",
       images: [
-        { id: "photo-1512917774080-9991f1c4c750", alt: "Dhanmondi Heritage Row House exterior" },
-        { id: "photo-1600566752355-35792bedcfea", alt: "Dhanmondi Heritage Row House interior" },
+        {
+          id: "photo-1512917774080-9991f1c4c750",
+          alt: "Dhanmondi Heritage Row House exterior",
+        },
+        {
+          id: "photo-1600566752355-35792bedcfea",
+          alt: "Dhanmondi Heritage Row House interior",
+        },
       ],
       amenities: [
         "Private courtyard",
@@ -409,8 +481,14 @@ async function main() {
       neighborhood: "Bashundhara R/A",
       advisor: "Arif Mahmud",
       images: [
-        { id: "photo-1502672260266-1c1ef2d93688", alt: "Bashundhara Oasis Penthouse interior" },
-        { id: "photo-1600573472550-8090b5e0745e", alt: "Bashundhara Oasis Penthouse lounge" },
+        {
+          id: "photo-1502672260266-1c1ef2d93688",
+          alt: "Bashundhara Oasis Penthouse interior",
+        },
+        {
+          id: "photo-1600573472550-8090b5e0745e",
+          alt: "Bashundhara Oasis Penthouse lounge",
+        },
       ],
       amenities: [
         "Infinity pool access",
@@ -440,8 +518,14 @@ async function main() {
       neighborhood: "Agrabad",
       advisor: "Rashed Khan",
       images: [
-        { id: "photo-1507089947368-19c1da9775ae", alt: "Agrabad Executive Suite exterior" },
-        { id: "photo-1542314831-068cd1dbfeeb", alt: "Agrabad Executive Suite terrace" },
+        {
+          id: "photo-1507089947368-19c1da9775ae",
+          alt: "Agrabad Executive Suite exterior",
+        },
+        {
+          id: "photo-1542314831-068cd1dbfeeb",
+          alt: "Agrabad Executive Suite terrace",
+        },
       ],
       amenities: ["Concierge", "Lift", "Dedicated parking", "24/7 security"],
     },
@@ -465,8 +549,14 @@ async function main() {
       neighborhood: "GEC Circle",
       advisor: "Mehjabin Noor",
       images: [
-        { id: "photo-1613490493576-7fde63acd811", alt: "GEC Circle Landmark Duplex exterior" },
-        { id: "photo-1600607688969-a5bfcd646154", alt: "GEC Circle Landmark Duplex interior" },
+        {
+          id: "photo-1613490493576-7fde63acd811",
+          alt: "GEC Circle Landmark Duplex exterior",
+        },
+        {
+          id: "photo-1600607688969-a5bfcd646154",
+          alt: "GEC Circle Landmark Duplex interior",
+        },
       ],
       amenities: [
         "Double-height living",
@@ -496,8 +586,14 @@ async function main() {
       neighborhood: "Nasirabad",
       advisor: "Rashed Khan",
       images: [
-        { id: "photo-1580587771525-78b9dba3b914", alt: "Nasirabad Housing Heights exterior" },
-        { id: "photo-1600585154526-990dced4db0d", alt: "Nasirabad Housing Heights garden" },
+        {
+          id: "photo-1580587771525-78b9dba3b914",
+          alt: "Nasirabad Housing Heights exterior",
+        },
+        {
+          id: "photo-1600585154526-990dced4db0d",
+          alt: "Nasirabad Housing Heights garden",
+        },
       ],
       amenities: ["Roof garden", "Lift", "Generator backup", "24/7 security"],
     },
@@ -521,8 +617,14 @@ async function main() {
       neighborhood: "Uttara",
       advisor: "Imran Hossain",
       images: [
-        { id: "photo-1613977257363-707ba9348227", alt: "Uttara Garden Court Villa exterior" },
-        { id: "photo-1486406146926-c627a92ad1ab", alt: "Uttara Garden Court Villa city view" },
+        {
+          id: "photo-1613977257363-707ba9348227",
+          alt: "Uttara Garden Court Villa exterior",
+        },
+        {
+          id: "photo-1486406146926-c627a92ad1ab",
+          alt: "Uttara Garden Court Villa city view",
+        },
       ],
       amenities: [
         "Private garden",
@@ -612,7 +714,9 @@ async function main() {
     if (!photoId || !heroPhotoIds.has(photoId)) continue;
     await db.listingImage.update({
       where: { id: image.id },
-      data: { url: photo(fallbackPhotoIds[fallbackIndex % fallbackPhotoIds.length]) },
+      data: {
+        url: photo(fallbackPhotoIds[fallbackIndex % fallbackPhotoIds.length]),
+      },
     });
     fallbackIndex += 1;
   }
@@ -624,8 +728,8 @@ async function main() {
       "2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj",
       "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>endobj",
       "4 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj",
-      "5 0 obj<</Length 62>>stream",
-      "BT /F1 18 Tf 60 760 Td (Aurelia Estates Demo KYC Document) Tj ET",
+      "5 0 obj<</Length 56>>stream",
+      "BT /F1 18 Tf 60 760 Td (EstateX Demo KYC Document) Tj ET",
       "endstream",
       "endobj",
       "trailer<</Root 1 0 R>>",
@@ -662,7 +766,8 @@ async function main() {
       nameMatchScore: "91% match",
       pepSanctionsCheck: "Clear",
       status: KycStatus.REJECTED,
-      notes: "Reviewer: Deed page 2 is unreadable. Upload a clearer scan of both sides.",
+      notes:
+        "Reviewer: Deed page 2 is unreadable. Upload a clearer scan of both sides.",
       reviewerId: admin.id,
       reviewedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
       createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
@@ -777,17 +882,19 @@ async function main() {
   }
 
   await db.savedListing.upsert({
-    where: { userId_listingId: { userId: buyer.id, listingId: "demo-listing-1" } },
+    where: {
+      userId_listingId: { userId: buyer.id, listingId: "demo-listing-1" },
+    },
     update: {},
     create: { userId: buyer.id, listingId: "demo-listing-1" },
   });
 
   console.log("Seed complete.");
   console.log("Demo logins (password: password123):");
-  console.log("  buyer@aurelia.test");
-  console.log("  seller@aurelia.test");
-  console.log("  seller2@aurelia.test (pending KYC)");
-  console.log("  admin@aurelia.test");
+  console.log("  buyer@estatex.test");
+  console.log("  seller@estatex.test");
+  console.log("  seller2@estatex.test (pending KYC)");
+  console.log("  admin@estatex.test");
 }
 
 main()

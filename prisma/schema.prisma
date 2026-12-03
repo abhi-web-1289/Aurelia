@@ -714,7 +714,7 @@ model AuditLog {
 
 model SystemConfig {
   id                       String   @id @default("global")
-  platformName             String   @default("Aurelia Estates — Luxury Bangladesh Marketplace")
+  platformName             String   @default("EstateX — Luxury Bangladesh Marketplace")
   defaultCurrency          String   @default("BDT (৳)")
   areaUnit                 String   @default("Square Feet / Katha")
   timezone                 String   @default("Asia/Dhaka (BST)")

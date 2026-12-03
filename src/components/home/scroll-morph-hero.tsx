@@ -16,6 +16,9 @@ const lerp = (from: number, to: number, amount: number) =>
 const ease = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
+const circleDiameter =
+  "min(calc(0.68 * min(100vw, 100svh)), 660px)";
+
 function makeRandom(seed: number) {
   let state = seed;
   return () => {
@@ -302,12 +305,17 @@ export function ScrollMorphHero({
 
         <div
           ref={introRef}
-          className="pointer-events-none absolute left-1/2 top-1/2 z-20 w-[min(92vw,860px)] -translate-x-1/2 -translate-y-1/2 text-center will-change-[opacity,filter]"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 text-center will-change-[opacity,filter]"
+          style={{ width: `calc(${circleDiameter} * 0.8)` }}
         >
-          <p className="eyebrow justify-center">Dhaka · Chattogram · Bangladesh</p>
-          <h1 className="mt-5 text-[clamp(2.5rem,6.4vw,5.6rem)] leading-[1.02]">
-            A quieter way to find{" "}
-            <em className="italic text-tertiary">exceptional</em> homes.
+          <p className="eyebrow eyebrow-both justify-center">Bangladesh</p>
+          <h1
+            className="mt-5 leading-[1.02]"
+            style={{
+              fontSize: `clamp(1.25rem, calc(${circleDiameter} * 0.115), 5.6rem)`,
+            }}
+          >
+            EstateX
           </h1>
           <p className="mt-6 text-[0.7rem] font-medium uppercase tracking-[0.3em] text-secondary">
             Scroll to explore

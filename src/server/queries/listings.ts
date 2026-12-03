@@ -82,12 +82,29 @@ export async function getPublicListings(filters: ListingFilters) {
     moderationStatus: "APPROVED",
   };
 
-  if (filters.q) {
-    where.OR = [
-      { title: { contains: filters.q, mode: "insensitive" } },
-      { description: { contains: filters.q, mode: "insensitive" } },
-      { neighborhood: { name: { contains: filters.q, mode: "insensitive" } } },
-    ];
+  const query = filters.q?.trim();
+  if (query) {
+    const terms = query.split(/[,\s]+/).filter(Boolean).slice(0, 6);
+    if (terms.length > 0) {
+      where.AND = terms.map(
+        (term): Prisma.ListingWhereInput => ({
+          OR: [
+            { title: { contains: term, mode: "insensitive" } },
+            { description: { contains: term, mode: "insensitive" } },
+            {
+              neighborhood: {
+                name: { contains: term, mode: "insensitive" },
+              },
+            },
+            {
+              neighborhood: {
+                region: { contains: term, mode: "insensitive" },
+              },
+            },
+          ],
+        }),
+      );
+    }
   }
   if (filters.purpose && ["SALE", "RENT", "NEW"].includes(filters.purpose)) {
     where.purpose = filters.purpose as "SALE" | "RENT" | "NEW";

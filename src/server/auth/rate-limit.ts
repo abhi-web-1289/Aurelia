@@ -7,10 +7,10 @@ type Entry = {
 };
 
 const globalForLimiter = globalThis as unknown as {
-  aureliaRateLimit?: Map<string, Entry>;
+  estatexRateLimit?: Map<string, Entry>;
 };
 
-const buckets = (globalForLimiter.aureliaRateLimit ??= new Map<string, Entry>());
+const buckets = (globalForLimiter.estatexRateLimit ??= new Map<string, Entry>());
 
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_ATTEMPTS = 5;

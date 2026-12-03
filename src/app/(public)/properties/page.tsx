@@ -27,7 +27,11 @@ function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
-export default async function PropertiesPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function PropertiesPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   const raw = await searchParams;
   const filters: ListingFilters = {
     q: first(raw.q),
@@ -44,20 +48,24 @@ export default async function PropertiesPage({ searchParams }: { searchParams: S
   const [neighborhoods, results, savedIds] = await Promise.all([
     getNeighborhoodOptions(),
     getPublicListings(filters),
-    user?.role === "BUYER" ? getSavedListingIds(user.id) : Promise.resolve<string[]>([]),
+    user?.role === "BUYER"
+      ? getSavedListingIds(user.id)
+      : Promise.resolve<string[]>([]),
   ]);
 
   return (
     <main>
       <section className="border-b border-outline-variant bg-surface-container-low">
         <div className="mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
-          <span className="eyebrow">The Aurelia portfolio</span>
+          <span className="eyebrow">The EstateX portfolio</span>
           <h1 className="mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">
-            Residences across <em className="italic text-tertiary">Dhaka &amp; Chattogram.</em>
+            Residences across{" "}
+            <em className="italic text-tertiary">Dhaka &amp; Chattogram.</em>
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-secondary sm:text-base">
-            Every home in this collection is inspected and document-verified before it reaches
-            the catalogue. Filter by purpose, neighbourhood or budget to find your next address.
+            Every home in this collection is inspected and document-verified
+            before it reaches the catalogue. Filter by purpose, neighbourhood or
+            budget to find your next address.
           </p>
 
           <div className="mt-8">
@@ -71,7 +79,8 @@ export default async function PropertiesPage({ searchParams }: { searchParams: S
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-outline-variant pb-5">
             <div>
               <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-tertiary">
-                {results.total} {results.total === 1 ? "residence" : "residences"} available
+                {results.total}{" "}
+                {results.total === 1 ? "residence" : "residences"} available
               </p>
               <p className="mt-1 text-xs text-secondary">
                 Page {results.page} of {results.pages} · Prices quoted in BDT

@@ -15,7 +15,12 @@ import { Button } from "@/components/ui/button";
 import { FormField, Input } from "@/components/ui/form-field";
 import { cn } from "@/lib/utils";
 
-type DemoAccount = { role: string; label: string; email: string; detail: string };
+type DemoAccount = {
+  role: string;
+  label: string;
+  email: string;
+  detail: string;
+};
 
 export function LoginForm({
   returnUrl,
@@ -35,7 +40,11 @@ export function LoginForm({
         {state.message ? <Alert tone="error">{state.message}</Alert> : null}
         <input type="hidden" name="returnUrl" value={returnUrl ?? ""} />
 
-        <FormField label="Email address" htmlFor="login-email" error={state.fieldErrors?.email?.[0]}>
+        <FormField
+          label="Email address"
+          htmlFor="login-email"
+          error={state.fieldErrors?.email?.[0]}
+        >
           <Input
             id="login-email"
             name="email"
@@ -48,7 +57,11 @@ export function LoginForm({
           />
         </FormField>
 
-        <FormField label="Password" htmlFor="login-password" error={state.fieldErrors?.password?.[0]}>
+        <FormField
+          label="Password"
+          htmlFor="login-password"
+          error={state.fieldErrors?.password?.[0]}
+        >
           <Input
             id="login-password"
             name="password"
@@ -80,8 +93,12 @@ export function LoginForm({
                   onMouseEnter={() => setEmail(account.email)}
                 >
                   <span>
-                    <span className="block text-xs font-semibold">{account.label}</span>
-                    <span className="block text-[0.62rem] text-secondary">{account.detail}</span>
+                    <span className="block text-xs font-semibold">
+                      {account.label}
+                    </span>
+                    <span className="block text-[0.62rem] text-secondary">
+                      {account.detail}
+                    </span>
                   </span>
                   <ArrowRight className="size-3.5 text-tertiary" />
                 </button>
@@ -92,13 +109,17 @@ export function LoginForm({
       ) : null}
 
       <p className="text-center text-xs text-secondary">
-        New to Aurelia?{" "}
-        <Link href="/register" className="font-semibold text-primary underline underline-offset-4">
+        New to EstateX?{" "}
+        <Link
+          href="/register"
+          className="font-semibold text-primary underline underline-offset-4"
+        >
           Create an account
         </Link>
       </p>
       <p className="text-center text-[0.68rem] leading-relaxed text-secondary">
-        Need a password reset? Contact support and an administrator will issue a one-time link.
+        Need a password reset? Contact support and an administrator will issue a
+        one-time link.
       </p>
     </div>
   );
@@ -130,7 +151,12 @@ export function RegisterForm() {
                 : "border-outline-variant bg-white text-primary hover:border-primary",
             )}
           >
-            <option.icon className={cn("size-5", role === option.value ? "text-tertiary" : "")} />
+            <option.icon
+              className={cn(
+                "size-5",
+                role === option.value ? "text-tertiary" : "",
+              )}
+            />
             <span className="text-sm font-semibold">{option.label}</span>
             <span
               className={cn(
@@ -147,25 +173,60 @@ export function RegisterForm() {
       </div>
       <input type="hidden" name="role" value={role} />
 
-      <FormField label="Full name" htmlFor="register-name" error={state.fieldErrors?.name?.[0]}>
-        <Input id="register-name" name="name" placeholder="Ayesha Rahman" required />
+      <FormField
+        label="Full name"
+        htmlFor="register-name"
+        error={state.fieldErrors?.name?.[0]}
+      >
+        <Input
+          id="register-name"
+          name="name"
+          placeholder="Ayesha Rahman"
+          required
+        />
       </FormField>
 
-      <FormField label="Email address" htmlFor="register-email" error={state.fieldErrors?.email?.[0]}>
-        <Input id="register-email" name="email" type="email" autoComplete="email" required />
+      <FormField
+        label="Email address"
+        htmlFor="register-email"
+        error={state.fieldErrors?.email?.[0]}
+      >
+        <Input
+          id="register-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+        />
       </FormField>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label="Phone" htmlFor="register-phone" error={state.fieldErrors?.phone?.[0]}>
+        <FormField
+          label="Phone"
+          htmlFor="register-phone"
+          error={state.fieldErrors?.phone?.[0]}
+        >
           <Input id="register-phone" name="phone" placeholder="+880 17…" />
         </FormField>
-        <FormField label="Location" htmlFor="register-location" error={state.fieldErrors?.location?.[0]}>
-          <Input id="register-location" name="location" placeholder="Gulshan, Dhaka" />
+        <FormField
+          label="Location"
+          htmlFor="register-location"
+          error={state.fieldErrors?.location?.[0]}
+        >
+          <Input
+            id="register-location"
+            name="location"
+            placeholder="Gulshan, Dhaka"
+          />
         </FormField>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label="Password" htmlFor="register-password" error={state.fieldErrors?.password?.[0]}>
+        <FormField
+          label="Password"
+          htmlFor="register-password"
+          error={state.fieldErrors?.password?.[0]}
+        >
           <Input
             id="register-password"
             name="password"
@@ -197,7 +258,10 @@ export function RegisterForm() {
 
       <p className="text-center text-xs text-secondary">
         Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-primary underline underline-offset-4">
+        <Link
+          href="/login"
+          className="font-semibold text-primary underline underline-offset-4"
+        >
           Sign in
         </Link>
       </p>
@@ -206,14 +270,21 @@ export function RegisterForm() {
 }
 
 export function ResetPasswordForm({ token }: { token: string }) {
-  const [state, action, pending] = useActionState(resetPasswordAction, idleState);
+  const [state, action, pending] = useActionState(
+    resetPasswordAction,
+    idleState,
+  );
 
   return (
     <form action={action} className="space-y-4">
       {state.message ? <Alert tone="error">{state.message}</Alert> : null}
       <input type="hidden" name="token" value={token} />
 
-      <FormField label="New password" htmlFor="reset-password" error={state.fieldErrors?.password?.[0]}>
+      <FormField
+        label="New password"
+        htmlFor="reset-password"
+        error={state.fieldErrors?.password?.[0]}
+      >
         <Input
           id="reset-password"
           name="password"

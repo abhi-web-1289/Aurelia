@@ -12,7 +12,11 @@ import {
   clearFailures,
   recordFailure,
 } from "@/server/auth/rate-limit";
-import { loginSchema, registerSchema, resetPasswordSchema } from "@/lib/validators/auth";
+import {
+  loginSchema,
+  registerSchema,
+  resetPasswordSchema,
+} from "@/lib/validators/auth";
 import { isSafePath, toFieldErrors } from "@/lib/validation";
 import { notifyUser } from "@/server/notify";
 import type { ActionState } from "@/lib/types";
@@ -27,11 +31,16 @@ export async function loginAction(
   });
 
   if (!parsed.success) {
-    return { ok: false, message: "Check the form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
 
   const requestHeaders = await headers();
-  const ip = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const ip =
+    requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   const rateKey = `${parsed.data.email}:${ip}`;
   const limit = checkRateLimit(rateKey);
 
@@ -47,7 +56,9 @@ export async function loginAction(
     select: { id: true, role: true, passwordHash: true, status: true },
   });
 
-  const valid = user ? await verifyPassword(parsed.data.password, user.passwordHash) : false;
+  const valid = user
+    ? await verifyPassword(parsed.data.password, user.passwordHash)
+    : false;
 
   if (!user || !valid || user.status !== "ACTIVE") {
     recordFailure(rateKey);
@@ -59,7 +70,9 @@ export async function loginAction(
 
   const returnUrl = formData.get("returnUrl");
   const requestedPath = typeof returnUrl === "string" ? returnUrl : null;
-  const destination = isSafePath(requestedPath) ? requestedPath : roleHome(user.role);
+  const destination = isSafePath(requestedPath)
+    ? requestedPath
+    : roleHome(user.role);
   redirect(destination);
 }
 
@@ -78,10 +91,16 @@ export async function registerAction(
   });
 
   if (!parsed.success) {
-    return { ok: false, message: "Check the form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
 
-  const existing = await db.user.findUnique({ where: { email: parsed.data.email } });
+  const existing = await db.user.findUnique({
+    where: { email: parsed.data.email },
+  });
   if (existing) {
     return {
       ok: false,
@@ -100,7 +119,10 @@ export async function registerAction(
         create: {
           phone: parsed.data.phone || null,
           location: parsed.data.location || null,
-          roleTitle: parsed.data.role === "SELLER" ? "Seller / Landowner" : "Buyer / Renter",
+          roleTitle:
+            parsed.data.role === "SELLER"
+              ? "Seller / Landowner"
+              : "Buyer / Renter",
         },
       },
     },
@@ -108,12 +130,13 @@ export async function registerAction(
 
   await notifyUser(user.id, {
     type: "WELCOME",
-    title: "Welcome to Aurelia Estates",
+    title: "Welcome to EstateX",
     body:
       parsed.data.role === "SELLER"
         ? "Complete KYC verification to start publishing listings."
         : "Browse approved residences and save your favourites.",
-    href: parsed.data.role === "SELLER" ? "/seller/verification" : "/properties",
+    href:
+      parsed.data.role === "SELLER" ? "/seller/verification" : "/properties",
   });
 
   await createSession(user.id);
@@ -139,7 +162,8 @@ export async function quickLoginAction(formData: FormData): Promise<void> {
     where: { email },
     select: { id: true, role: true, status: true },
   });
-  if (!user || user.status !== "ACTIVE") throw new Error("Demo account is unavailable.");
+  if (!user || user.status !== "ACTIVE")
+    throw new Error("Demo account is unavailable.");
 
   await createSession(user.id);
   redirect(roleHome(user.role));
@@ -156,10 +180,16 @@ export async function resetPasswordAction(
   });
 
   if (!parsed.success) {
-    return { ok: false, message: "Check the form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
 
-  const tokenHash = createHash("sha256").update(parsed.data.token).digest("hex");
+  const tokenHash = createHash("sha256")
+    .update(parsed.data.token)
+    .digest("hex");
   const record = await db.passwordResetToken.findUnique({
     where: { tokenHash },
     include: { user: { select: { id: true } } },

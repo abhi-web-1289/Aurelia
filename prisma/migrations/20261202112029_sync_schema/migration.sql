@@ -296,7 +296,7 @@ CREATE TABLE "AuditLog" (
 -- CreateTable
 CREATE TABLE "SystemConfig" (
     "id" TEXT NOT NULL DEFAULT 'global',
-    "platformName" TEXT NOT NULL DEFAULT 'Aurelia Estates — Luxury Bangladesh Marketplace',
+    "platformName" TEXT NOT NULL DEFAULT 'EstateX — Luxury Bangladesh Marketplace',
     "defaultCurrency" TEXT NOT NULL DEFAULT 'BDT (৳)',
     "areaUnit" TEXT NOT NULL DEFAULT 'Square Feet / Katha',
     "timezone" TEXT NOT NULL DEFAULT 'Asia/Dhaka (BST)',

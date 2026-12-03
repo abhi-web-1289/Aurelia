@@ -25,9 +25,15 @@ export function SiteHeader({ user }: { user: SessionUser | null }) {
   return (
     <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface/90 backdrop-blur">
       <div className="mx-auto flex h-[72px] w-full max-w-[1400px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-        <Link href="/" className="flex items-center gap-3 font-display text-2xl tracking-tight">
-          <span className="inline-block size-2 rotate-45 bg-tertiary" aria-hidden />
-          Aurelia Estates
+        <Link
+          href="/"
+          className="flex items-center gap-3 font-display text-2xl tracking-tight"
+        >
+          <span
+            className="inline-block size-2 rotate-45 bg-tertiary"
+            aria-hidden
+          />
+          EstateX
         </Link>
 
         <nav
@@ -35,7 +41,11 @@ export function SiteHeader({ user }: { user: SessionUser | null }) {
           className="hidden items-center gap-7 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-secondary lg:flex"
         >
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="transition-colors hover:text-primary">
+            <Link
+              key={link.href}
+              href={link.href}
+              className="transition-colors hover:text-primary"
+            >
               {link.label}
             </Link>
           ))}
@@ -73,7 +83,10 @@ export function SiteHeader({ user }: { user: SessionUser | null }) {
 
       {open ? (
         <div className="border-t border-outline-variant bg-surface lg:hidden">
-          <nav aria-label="Mobile" className="mx-auto grid w-full max-w-[1400px] gap-1 px-5 py-4 sm:px-8">
+          <nav
+            aria-label="Mobile"
+            className="mx-auto grid w-full max-w-[1400px] gap-1 px-5 py-4 sm:px-8"
+          >
             {links.map((link) => (
               <Link
                 key={link.href}

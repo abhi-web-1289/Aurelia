@@ -19,8 +19,8 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Aurelia Estates",
-    template: "%s | Aurelia Estates",
+    default: "EstateX",
+    template: "%s | EstateX",
   },
   description:
     "A luxury real-estate marketplace for Dhaka and Chattogram, built with Next.js and Neon.",

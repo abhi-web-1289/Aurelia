@@ -33,7 +33,10 @@ async function checkAdmin(permission: AdminPermission): Promise<AdminCheck> {
     return { ok: false, message: "Sign in with an administrator account." };
   }
   if (!can(user.adminRole, permission)) {
-    return { ok: false, message: "Your admin role does not allow this action." };
+    return {
+      ok: false,
+      message: "Your admin role does not allow this action.",
+    };
   }
   return { ok: true, user };
 }
@@ -49,7 +52,8 @@ export async function moderateListingAction(
   if (admin.adminRole === "VERIFICATION_OFFICER") {
     return {
       ok: false,
-      message: "Separation of duties: verification officers cannot approve or reject listings.",
+      message:
+        "Separation of duties: verification officers cannot approve or reject listings.",
     };
   }
 
@@ -59,7 +63,11 @@ export async function moderateListingAction(
     reason: formData.get("reason"),
   });
   if (!parsed.success) {
-    return { ok: false, message: "Check the moderation form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the moderation form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
   if (parsed.data.decision !== "approve" && !parsed.data.reason) {
     return {
@@ -87,7 +95,8 @@ export async function moderateListingAction(
       where: { id: listing.id },
       data: {
         moderationStatus: status,
-        rejectionReason: status === "APPROVED" ? null : parsed.data.reason || null,
+        rejectionReason:
+          status === "APPROVED" ? null : parsed.data.reason || null,
       },
     }),
     db.moderationReview.create({
@@ -110,7 +119,7 @@ export async function moderateListingAction(
           : "Changes requested",
     body:
       status === "APPROVED"
-        ? `${listing.title} is now live on Aurelia Estates.`
+        ? `${listing.title} is now live on EstateX.`
         : `${listing.title} needs attention: ${parsed.data.reason || "see the moderation notes."}`,
     href: "/seller/listings",
   });
@@ -153,7 +162,11 @@ export async function reviewKycAction(
     reason: formData.get("reason"),
   });
   if (!parsed.success) {
-    return { ok: false, message: "Check the review form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the review form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
 
   if (parsed.data.decision === "reject" && !parsed.data.reason) {
@@ -173,7 +186,10 @@ export async function reviewKycAction(
     return { ok: false, message: "This submission has already been reviewed." };
   }
   if (submission.userId === admin.id) {
-    return { ok: false, message: "You cannot review your own verification submission." };
+    return {
+      ok: false,
+      message: "You cannot review your own verification submission.",
+    };
   }
 
   const status = parsed.data.decision === "approve" ? "VERIFIED" : "REJECTED";
@@ -190,12 +206,16 @@ export async function reviewKycAction(
           : submission.notes,
       },
     }),
-    db.user.update({ where: { id: submission.userId }, data: { kycStatus: status } }),
+    db.user.update({
+      where: { id: submission.userId },
+      data: { kycStatus: status },
+    }),
   ]);
 
   await notifyUser(submission.userId, {
     type: `KYC_${status}`,
-    title: status === "VERIFIED" ? "Identity verified" : "Verification rejected",
+    title:
+      status === "VERIFIED" ? "Identity verified" : "Verification rejected",
     body:
       status === "VERIFIED"
         ? "Your identity and ownership documents have been verified."
@@ -208,13 +228,17 @@ export async function reviewKycAction(
     action: `KYC_${status}`,
     module: "KYC / Verification",
     target: submission.user.name,
-    details: parsed.data.reason || `Submission ${submission.id} marked ${status}.`,
+    details:
+      parsed.data.reason || `Submission ${submission.id} marked ${status}.`,
   });
 
   revalidatePath("/admin/kyc");
   revalidatePath("/admin");
   revalidatePath("/seller/verification");
-  return { ok: true, message: status === "VERIFIED" ? "KYC approved." : "KYC rejected." };
+  return {
+    ok: true,
+    message: status === "VERIFIED" ? "KYC approved." : "KYC rejected.",
+  };
 }
 
 export async function setUserStatusAction(
@@ -231,7 +255,11 @@ export async function setUserStatusAction(
     reason: formData.get("reason"),
   });
   if (!parsed.success) {
-    return { ok: false, message: "Check the form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
   if (parsed.data.userId === admin.id) {
     return { ok: false, message: "You cannot suspend your own account." };
@@ -244,7 +272,9 @@ export async function setUserStatusAction(
     };
   }
 
-  const target = await db.user.findUnique({ where: { id: parsed.data.userId } });
+  const target = await db.user.findUnique({
+    where: { id: parsed.data.userId },
+  });
   if (!target) return { ok: false, message: "User not found." };
 
   await db.user.update({
@@ -258,7 +288,10 @@ export async function setUserStatusAction(
 
   await notifyUser(target.id, {
     type: `USER_${parsed.data.status}`,
-    title: parsed.data.status === "ACTIVE" ? "Account reinstated" : "Account suspended",
+    title:
+      parsed.data.status === "ACTIVE"
+        ? "Account reinstated"
+        : "Account suspended",
     body:
       parsed.data.status === "ACTIVE"
         ? "Your account has been reinstated."
@@ -278,7 +311,10 @@ export async function setUserStatusAction(
   revalidatePath("/admin");
   return {
     ok: true,
-    message: parsed.data.status === "ACTIVE" ? "Account reinstated." : "Account suspended.",
+    message:
+      parsed.data.status === "ACTIVE"
+        ? "Account reinstated."
+        : "Account suspended.",
   };
 }
 
@@ -297,7 +333,8 @@ export async function logUserReadOnlyViewAction(userId: string): Promise<void> {
     action: "USER_READONLY_VIEWED",
     module: "User Management",
     target: `${target.name} (${target.email})`,
-    details: "Read-only account summary opened. No impersonation session was created.",
+    details:
+      "Read-only account summary opened. No impersonation session was created.",
   });
 }
 
@@ -342,12 +379,15 @@ export async function issueResetLinkAction(
   revalidatePath("/admin/support");
   return {
     ok: true,
-    message: "One-time reset link generated. Share it securely; it expires in 24 hours.",
+    message:
+      "One-time reset link generated. Share it securely; it expires in 24 hours.",
     data: { resetUrl: `${base}/reset-password/${token}` },
   };
 }
 
-export async function invalidateUserSessionsAction(formData: FormData): Promise<void> {
+export async function invalidateUserSessionsAction(
+  formData: FormData,
+): Promise<void> {
   const check = await checkAdmin("support_actions");
   if (!check.ok) return;
   const admin = check.user;
@@ -355,7 +395,10 @@ export async function invalidateUserSessionsAction(formData: FormData): Promise<
   const userId = formData.get("userId");
   if (typeof userId !== "string" || !userId) return;
 
-  const target = await db.user.findUnique({ where: { id: userId }, select: { name: true } });
+  const target = await db.user.findUnique({
+    where: { id: userId },
+    select: { name: true },
+  });
   if (!target) return;
 
   await revokeAllSessions(userId);
@@ -384,10 +427,16 @@ export async function resolveReportAction(
     resolution: formData.get("resolution"),
   });
   if (!parsed.success) {
-    return { ok: false, message: "Check the form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
 
-  const report = await db.report.findUnique({ where: { id: parsed.data.reportId } });
+  const report = await db.report.findUnique({
+    where: { id: parsed.data.reportId },
+  });
   if (!report) return { ok: false, message: "Report not found." };
 
   await db.report.update({
@@ -395,7 +444,8 @@ export async function resolveReportAction(
     data: {
       status: parsed.data.status,
       resolution: parsed.data.resolution,
-      resolvedById: parsed.data.status === "UNDER_INVESTIGATION" ? null : admin.id,
+      resolvedById:
+        parsed.data.status === "UNDER_INVESTIGATION" ? null : admin.id,
     },
   });
 
@@ -425,7 +475,11 @@ export async function refundPaymentAction(
     reason: formData.get("reason"),
   });
   if (!parsed.success) {
-    return { ok: false, message: "Check the refund form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the refund form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
 
   const payment = await db.payment.findUnique({
@@ -500,7 +554,11 @@ export async function saveNeighborhoodAction(
     status: formData.get("status"),
   });
   if (!parsed.success) {
-    return { ok: false, message: "Check the form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
 
   try {
@@ -527,7 +585,10 @@ export async function saveNeighborhoodAction(
       });
     }
   } catch {
-    return { ok: false, message: "A neighborhood with this name already exists." };
+    return {
+      ok: false,
+      message: "A neighborhood with this name already exists.",
+    };
   }
 
   await writeAudit({
@@ -558,7 +619,11 @@ export async function sendBroadcastAction(
     audience: formData.get("audience"),
   });
   if (!parsed.success) {
-    return { ok: false, message: "Check the broadcast form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the broadcast form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
 
   await db.broadcast.create({
@@ -600,7 +665,10 @@ export async function sendBroadcastAction(
   });
 
   revalidatePath("/admin/communications");
-  return { ok: true, message: `Broadcast sent to ${recipients.length} recipients.` };
+  return {
+    ok: true,
+    message: `Broadcast sent to ${recipients.length} recipients.`,
+  };
 }
 
 export async function updateSettingsAction(
@@ -626,7 +694,11 @@ export async function updateSettingsAction(
     docAutoPurgeDays: formData.get("docAutoPurgeDays"),
   });
   if (!parsed.success) {
-    return { ok: false, message: "Check the settings form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the settings form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
 
   await db.systemConfig.upsert({
@@ -648,7 +720,9 @@ export async function updateSettingsAction(
   return { ok: true, message: "Settings saved." };
 }
 
-export async function toggleFeatureFlagAction(formData: FormData): Promise<void> {
+export async function toggleFeatureFlagAction(
+  formData: FormData,
+): Promise<void> {
   const check = await checkAdmin("system_settings");
   if (!check.ok) return;
   const admin = check.user;
@@ -688,10 +762,16 @@ export async function resolveDisputeAction(
     resolution: formData.get("resolution"),
   });
   if (!parsed.success) {
-    return { ok: false, message: "Check the form.", fieldErrors: toFieldErrors(parsed.error) };
+    return {
+      ok: false,
+      message: "Check the form.",
+      fieldErrors: toFieldErrors(parsed.error),
+    };
   }
 
-  const dispute = await db.dispute.findUnique({ where: { id: parsed.data.disputeId } });
+  const dispute = await db.dispute.findUnique({
+    where: { id: parsed.data.disputeId },
+  });
   if (!dispute) return { ok: false, message: "Dispute not found." };
 
   await db.dispute.update({

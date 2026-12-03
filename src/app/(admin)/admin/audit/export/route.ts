@@ -50,7 +50,8 @@ export async function GET(request: Request) {
         log.createdAt,
         log.actor,
         log.role
-          ? (ADMIN_ROLE_LABELS[log.role as keyof typeof ADMIN_ROLE_LABELS] ?? titleCase(log.role))
+          ? (ADMIN_ROLE_LABELS[log.role as keyof typeof ADMIN_ROLE_LABELS] ??
+            titleCase(log.role))
           : "",
         titleCase(log.action),
         log.module,
@@ -73,10 +74,13 @@ export async function GET(request: Request) {
     action: "AUDIT_LOG_EXPORTED",
     module: "Audit Log",
     target: `${rows.length} entries`,
-    details: filters.length > 0 ? `Filters: ${filters.join(", ")}.` : "Full log exported.",
+    details:
+      filters.length > 0
+        ? `Filters: ${filters.join(", ")}.`
+        : "Full log exported.",
   });
 
-  const filename = `aurelia-audit-${new Date().toISOString().slice(0, 10)}.csv`;
+  const filename = `estatex-audit-${new Date().toISOString().slice(0, 10)}.csv`;
 
   return new Response(`\uFEFF${lines.join("\r\n")}`, {
     headers: {

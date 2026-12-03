@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
-const SESSION_COOKIE = "aurelia_session";
+const SESSION_COOKIE = "estatex_session";
 
 const ROLE_HOME: Record<string, string> = {
   BUYER: "/buyer",

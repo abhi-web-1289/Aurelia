@@ -13,15 +13,21 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           href="/"
           className="flex items-center justify-center gap-3 font-display text-2xl tracking-tight"
         >
-          <span className="inline-block size-2 rotate-45 bg-tertiary" aria-hidden />
-          Aurelia Estates
+          <span
+            className="inline-block size-2 rotate-45 bg-tertiary"
+            aria-hidden
+          />
+          EstateX
         </Link>
         <p className="mt-2 text-center text-[0.7rem] uppercase tracking-[0.18em] text-secondary">
           Private client &amp; partner portal
         </p>
         <div className="mt-8">{children}</div>
         <p className="mt-8 border-t border-dashed border-outline-variant pt-5 text-center text-[0.72rem] text-secondary">
-          <Link href="/" className="underline underline-offset-4 hover:text-primary">
+          <Link
+            href="/"
+            className="underline underline-offset-4 hover:text-primary"
+          >
             ← Return to the public showcase
           </Link>
         </p>

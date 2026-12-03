@@ -28,17 +28,24 @@ import { LISTING_PURPOSES } from "@/lib/constants";
 
 type PageProps = { params: Promise<{ id: string }> };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { id } = await params;
   const listing = await getListingById(id);
 
   if (!listing || listing.moderationStatus !== "APPROVED") {
-    return { title: "Property not found", robots: { index: false, follow: false } };
+    return {
+      title: "Property not found",
+      robots: { index: false, follow: false },
+    };
   }
 
   const description = listing.description.slice(0, 160);
   const absoluteImage =
-    listing.imageUrl && /^https?:\/\//.test(listing.imageUrl) ? listing.imageUrl : undefined;
+    listing.imageUrl && /^https?:\/\//.test(listing.imageUrl)
+      ? listing.imageUrl
+      : undefined;
 
   return {
     title: listing.title,
@@ -61,14 +68,18 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
   const canPreview =
     listing.moderationStatus === "APPROVED" ||
-    Boolean(viewer && (viewer.role === "ADMIN" || viewer.id === listing.sellerId));
+    Boolean(
+      viewer && (viewer.role === "ADMIN" || viewer.id === listing.sellerId),
+    );
   if (!canPreview) notFound();
 
   const similar = (await getFeaturedListings(6))
     .filter((item) => item.id !== listing.id)
     .slice(0, 3);
 
-  const purposeLabel = LISTING_PURPOSES[listing.purpose as keyof typeof LISTING_PURPOSES] ?? listing.purpose;
+  const purposeLabel =
+    LISTING_PURPOSES[listing.purpose as keyof typeof LISTING_PURPOSES] ??
+    listing.purpose;
   const loginHref = `/login?returnUrl=${encodeURIComponent(`/properties/${listing.id}`)}`;
 
   const specs = [
@@ -76,27 +87,41 @@ export default async function PropertyDetailPage({ params }: PageProps) {
     { label: "Purpose", value: purposeLabel },
     { label: "Bedrooms", value: listing.beds ?? "—" },
     { label: "Bathrooms", value: listing.baths ?? "—" },
-    { label: "Living area", value: listing.areaSqFt ? `${formatNumber(listing.areaSqFt)} sq ft` : "—" },
+    {
+      label: "Living area",
+      value: listing.areaSqFt ? `${formatNumber(listing.areaSqFt)} sq ft` : "—",
+    },
     { label: "Land / lot", value: listing.lotSize ?? "—" },
     { label: "Year built", value: listing.estYear ?? "—" },
     { label: "Outlook", value: listing.view ?? "—" },
-    { label: "Service charge", value: listing.hoa ? `${formatBDT(listing.hoa)} / month` : "—" },
+    {
+      label: "Service charge",
+      value: listing.hoa ? `${formatBDT(listing.hoa)} / month` : "—",
+    },
     { label: "Swimming pool", value: listing.pool ? "Yes" : "No" },
   ];
 
   return (
     <main>
       <div className="mx-auto w-full max-w-[1400px] px-5 pt-8 sm:px-8 lg:px-12">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-secondary">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs text-secondary"
+        >
           <Link href="/" className="transition-colors hover:text-primary">
             Home
           </Link>
           <span aria-hidden>/</span>
-          <Link href="/properties" className="transition-colors hover:text-primary">
+          <Link
+            href="/properties"
+            className="transition-colors hover:text-primary"
+          >
             Properties
           </Link>
           <span aria-hidden>/</span>
-          <span className="max-w-[18rem] truncate text-primary sm:max-w-xs">{listing.title}</span>
+          <span className="max-w-[18rem] truncate text-primary sm:max-w-xs">
+            {listing.title}
+          </span>
         </nav>
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-5">
@@ -105,9 +130,13 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <MapPin className="size-3.5" />
               {listing.location}
             </p>
-            <h1 className="mt-2 max-w-3xl text-4xl leading-tight sm:text-5xl">{listing.title}</h1>
+            <h1 className="mt-2 max-w-3xl text-4xl leading-tight sm:text-5xl">
+              {listing.title}
+            </h1>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Badge tone={listing.purpose === "RENT" ? "info" : "success"}>{purposeLabel}</Badge>
+              <Badge tone={listing.purpose === "RENT" ? "info" : "success"}>
+                {purposeLabel}
+              </Badge>
               {listing.featured ? <Badge tone="warning">Featured</Badge> : null}
               {listing.moderationStatus === "APPROVED" ? (
                 <Badge tone="success">
@@ -115,7 +144,9 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                   Verified listing
                 </Badge>
               ) : (
-                <Badge tone="warning">{titleCase(listing.moderationStatus ?? "DRAFT")}</Badge>
+                <Badge tone="warning">
+                  {titleCase(listing.moderationStatus ?? "DRAFT")}
+                </Badge>
               )}
             </div>
           </div>
@@ -123,8 +154,14 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           {viewer?.role === "BUYER" ? (
             <form action={toggleSavedAction}>
               <input type="hidden" name="listingId" value={listing.id} />
-              <Button type="submit" variant={listing.saved ? "subtle" : "gold"} size="sm">
-                <Heart className={listing.saved ? "size-4 fill-current" : "size-4"} />
+              <Button
+                type="submit"
+                variant={listing.saved ? "subtle" : "gold"}
+                size="sm"
+              >
+                <Heart
+                  className={listing.saved ? "size-4 fill-current" : "size-4"}
+                />
                 {listing.saved ? "Saved" : "Save residence"}
               </Button>
             </form>
@@ -158,9 +195,14 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
               <div className="mt-6 grid gap-4 border-t border-outline-variant pt-6 sm:grid-cols-3">
                 <div className="flex items-center gap-3">
-                  <BedDouble className="size-5 text-tertiary" strokeWidth={1.6} />
+                  <BedDouble
+                    className="size-5 text-tertiary"
+                    strokeWidth={1.6}
+                  />
                   <div>
-                    <p className="text-lg font-semibold leading-none">{listing.beds ?? "—"}</p>
+                    <p className="text-lg font-semibold leading-none">
+                      {listing.beds ?? "—"}
+                    </p>
                     <p className="mt-1 text-[0.62rem] uppercase tracking-[0.14em] text-secondary">
                       Bedrooms
                     </p>
@@ -169,7 +211,9 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 <div className="flex items-center gap-3">
                   <Bath className="size-5 text-tertiary" strokeWidth={1.6} />
                   <div>
-                    <p className="text-lg font-semibold leading-none">{listing.baths ?? "—"}</p>
+                    <p className="text-lg font-semibold leading-none">
+                      {listing.baths ?? "—"}
+                    </p>
                     <p className="mt-1 text-[0.62rem] uppercase tracking-[0.14em] text-secondary">
                       Bathrooms
                     </p>
@@ -211,7 +255,10 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 <h2 className="text-2xl leading-tight">Amenities</h2>
                 <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                   {listing.amenities.map((amenity) => (
-                    <li key={amenity} className="flex items-center gap-2.5 text-sm text-secondary">
+                    <li
+                      key={amenity}
+                      className="flex items-center gap-2.5 text-sm text-secondary"
+                    >
                       <span className="grid size-5 shrink-0 place-items-center rounded-full bg-tertiary-light text-tertiary">
                         <Check className="size-3" strokeWidth={3} />
                       </span>
@@ -228,11 +275,14 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                   <ShieldCheck className="size-5" strokeWidth={1.7} />
                 </span>
                 <div>
-                  <h2 className="text-xl leading-tight">Document-verified by Aurelia</h2>
+                  <h2 className="text-xl leading-tight">
+                    Document-verified by EstateX
+                  </h2>
                   <p className="mt-2 text-sm leading-relaxed text-secondary">
-                    Title deeds, municipal approvals and mutation records are reviewed by our
-                    legal team before a residence is listed. Ask your advisor for a copy of the
-                    verification summary during your private tour.
+                    Title deeds, municipal approvals and mutation records are
+                    reviewed by our legal team before a residence is listed. Ask
+                    your advisor for a copy of the verification summary during
+                    your private tour.
                   </p>
                 </div>
               </div>
@@ -244,7 +294,9 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white/50">
                 {listing.purpose === "RENT" ? "Monthly rent" : "Guide price"}
               </p>
-              <p className="mt-2 font-display text-3xl leading-none">{formatBDT(listing.price)}</p>
+              <p className="mt-2 font-display text-3xl leading-none">
+                {formatBDT(listing.price)}
+              </p>
               <p className="mt-2 text-xs text-white/60">
                 {listing.purpose === "RENT"
                   ? "Per month · excludes utilities"
@@ -255,18 +307,28 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
               <div className="mt-5 grid grid-cols-3 gap-2 border-t border-white/15 pt-5 text-center">
                 <div>
-                  <p className="text-lg font-semibold leading-none">{listing.beds ?? "—"}</p>
-                  <p className="mt-1 text-[0.55rem] uppercase tracking-[0.14em] text-white/50">Beds</p>
+                  <p className="text-lg font-semibold leading-none">
+                    {listing.beds ?? "—"}
+                  </p>
+                  <p className="mt-1 text-[0.55rem] uppercase tracking-[0.14em] text-white/50">
+                    Beds
+                  </p>
                 </div>
                 <div>
-                  <p className="text-lg font-semibold leading-none">{listing.baths ?? "—"}</p>
-                  <p className="mt-1 text-[0.55rem] uppercase tracking-[0.14em] text-white/50">Baths</p>
+                  <p className="text-lg font-semibold leading-none">
+                    {listing.baths ?? "—"}
+                  </p>
+                  <p className="mt-1 text-[0.55rem] uppercase tracking-[0.14em] text-white/50">
+                    Baths
+                  </p>
                 </div>
                 <div>
                   <p className="text-lg font-semibold leading-none">
                     {listing.areaSqFt ? formatNumber(listing.areaSqFt) : "—"}
                   </p>
-                  <p className="mt-1 text-[0.55rem] uppercase tracking-[0.14em] text-white/50">Sq ft</p>
+                  <p className="mt-1 text-[0.55rem] uppercase tracking-[0.14em] text-white/50">
+                    Sq ft
+                  </p>
                 </div>
               </div>
 
@@ -281,12 +343,20 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                   Private advisory
                 </p>
                 <div className="mt-4 flex items-center gap-3">
-                  <Avatar name={listing.advisor.name} src={listing.advisor.photoUrl} size={48} />
+                  <Avatar
+                    name={listing.advisor.name}
+                    src={listing.advisor.photoUrl}
+                    size={48}
+                  />
                   <div>
-                    <p className="font-display text-lg leading-tight">{listing.advisor.name}</p>
+                    <p className="font-display text-lg leading-tight">
+                      {listing.advisor.name}
+                    </p>
                     <p className="text-xs text-secondary">
                       {listing.advisor.title ?? "Property Advisor"}
-                      {listing.advisor.region ? ` · ${listing.advisor.region}` : ""}
+                      {listing.advisor.region
+                        ? ` · ${listing.advisor.region}`
+                        : ""}
                     </p>
                   </div>
                 </div>
@@ -326,14 +396,15 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                   <TourForm listingId={listing.id} />
                 ) : viewer ? (
                   <p className="text-xs leading-relaxed text-secondary">
-                    Private tours are requested from a buyer account. The assigned advisor can
-                    also arrange a viewing directly by phone.
+                    Private tours are requested from a buyer account. The
+                    assigned advisor can also arrange a viewing directly by
+                    phone.
                   </p>
                 ) : (
                   <>
                     <p className="text-xs leading-relaxed text-secondary">
-                      Sign in to request a private tour. Your advisor will confirm the slot and
-                      arrange access.
+                      Sign in to request a private tour. Your advisor will
+                      confirm the slot and arrange access.
                     </p>
                     <Button href={loginHref} className="mt-4 w-full" size="sm">
                       Sign in to book
@@ -354,7 +425,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             Back to the catalogue
           </Link>
           <p className="text-xs text-secondary">
-            Listed by {listing.sellerName ?? "Aurelia Estates"}
+            Listed by {listing.sellerName ?? "EstateX"}
           </p>
         </div>
       </section>
@@ -365,7 +436,9 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="eyebrow">Continue exploring</span>
-                <h2 className="mt-3 text-3xl leading-tight sm:text-4xl">More residences</h2>
+                <h2 className="mt-3 text-3xl leading-tight sm:text-4xl">
+                  More residences
+                </h2>
               </div>
               <Button href="/properties" variant="ghost" size="sm">
                 View all properties

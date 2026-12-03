@@ -81,7 +81,8 @@
     color: var(--color-tertiary);
   }
 
-  .eyebrow::before {
+  .eyebrow::before,
+  .eyebrow-both::after {
     content: "";
     width: 24px;
     height: 1px;

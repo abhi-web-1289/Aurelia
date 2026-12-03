@@ -27,12 +27,12 @@ services:
     mem_limit: 2g
     cpus: "2.0"
     networks:
-      - aurelia_net
+      - estatex_net
 
 volumes:
   node_modules:
   next_cache:
 
 networks:
-  aurelia_net:
+  estatex_net:
     driver: bridge
